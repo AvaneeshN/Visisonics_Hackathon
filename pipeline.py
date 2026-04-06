@@ -557,7 +557,8 @@ def is_temporally_distinct(candidate_clip, accepted_results, min_gap_sec=RESULT_
 # MAIN PIPELINE
 # -------------------------------
 def run_pipeline(video_path, query, top_k=3, fps=1.5, output_dir="outputs",
-                 visual_enc=None, text_enc=None, obj_scorer=None, segmentor=None):
+                 visual_enc=None, text_enc=None, obj_scorer=None, segmentor=None,
+                 return_metrics=False):
 
     start_time = time.time()
     obj_scorer = obj_scorer or ObjectScorer()
@@ -702,12 +703,22 @@ def run_pipeline(video_path, query, top_k=3, fps=1.5, output_dir="outputs",
 
     total_time = time.time() - start_time
 
-    print("\n=== PERFORMANCE ===")
-    print(f"Time: {total_time:.2f}s")
-    print(f"Clips processed: {len(clips)}")
     avg_result_confidence = float(np.mean([result.scores.confidence for result in results])) if results else 0.0
-    print(f"Avg Top-{len(results)} Confidence: {avg_result_confidence:.3f}")
-    print(f"Verified results: {verified_count}")
-    print(f"Dropped candidates: {dropped_count}")
+    metrics = {
+        "time_sec": round(total_time, 2),
+        "clips_processed": len(clips),
+        "avg_top_confidence": round(avg_result_confidence, 3),
+        "verified_results": verified_count,
+        "dropped_candidates": dropped_count,
+    }
 
+    print("\n=== PERFORMANCE ===")
+    print(f"Time: {metrics['time_sec']:.2f}s")
+    print(f"Clips processed: {metrics['clips_processed']}")
+    print(f"Avg Top-{len(results)} Confidence: {avg_result_confidence:.3f}")
+    print(f"Verified results: {metrics['verified_results']}")
+    print(f"Dropped candidates: {metrics['dropped_candidates']}")
+
+    if return_metrics:
+        return results, metrics
     return results

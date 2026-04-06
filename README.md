@@ -2,6 +2,11 @@
 
 Lightweight video retrieval pipeline for finding query-relevant clips, frames, timestamps, explanations, and visual grounding from kitchen activity videos.
 
+It includes:
+
+- a CLI pipeline for batch-style runs
+- a lightweight web UI for interactive demos
+
 ## What It Does
 
 Given a video and a natural-language query, the pipeline:
@@ -75,6 +80,33 @@ If you also want the JSON printed in the terminal:
 ```powershell
 python run.py --video data\sample_videos\OP01-R02-TurkeySandwich.mp4 --query "preparing food" --top_k 3 --fps 2.0 --json
 ```
+
+## Web UI
+
+Start the interactive frontend:
+
+```powershell
+python app.py
+```
+
+Then open:
+
+```text
+http://127.0.0.1:5000
+```
+
+The web UI lets you:
+
+- choose a video from `data\sample_videos`
+- type a query
+- run the pipeline without using the terminal command directly
+- inspect frame images, bbox images, GradCAM images, timestamps, score breakdowns, and reason text
+
+The UI is intentionally lightweight:
+
+- no frontend build step
+- no JavaScript framework
+- one Flask app, one HTML template, one stylesheet
 
 ## Recommended Demo Queries
 

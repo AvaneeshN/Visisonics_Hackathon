@@ -15,6 +15,9 @@ setup(
         "huggingface-hub==0.23.4",
         "mediapipe==0.10.33",
         "Pillow==10.3.0",
+        "open-clip-torch==2.24.0",
+        "ultralytics==8.2.48",
+        "Flask==3.0.3",
     ],
     python_requires=">=3.10",
 )

@@ -11,5 +11,6 @@ huggingface-hub==0.23.4
 open-clip-torch==2.24.0
 ultralytics==8.2.48
 mediapipe==0.10.33
+Flask==3.0.3
 
 spacy==3.7.4
